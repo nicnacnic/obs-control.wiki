@@ -1,4 +1,14 @@
 ## Contents
+- [Editing The Config File](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#editing-the-config-file)
+   - [General](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#general)
+   - [OBS Websocket](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#obs-websocket-settings)
+   - [Scenes](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#scenes)
+   - [Sources](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#sources)
+- [Auto Record](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#auto-record)
+- [Settings](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#settings)
+- [Using Speedcontrol Integration](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#using-speedcontrol-integration)
+- [Security](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#security)
+- [User Guide](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#user-guide)
 
 ## Editing The Config File
 This bundle includes a config file which controls what the bundle will do. Note that the config file is in JSON format, so the syntax must be valid for the bundle to load. You can use a web app such as [JSONLint](https://jsonlint.com/) to check that the file is valid. If you haven't already, make sure to generate your config file by executing `nodecg defaultconfig obs-control` in your root NodeCG folder.
@@ -30,13 +40,13 @@ Open up `<path_to_nodecg/cfg/obs-control.json` with a text editor. The config fi
 #### General
 - `useRTMP`: Use RTMP streams instead of Twitch. Default: false
 - `RTMPServerURL`: The RTMP server to pull streams from. `useRTMP` must be set to true. Default: rtmp://rtmp.example.com/live
-- `settingsPassword`: The password to the [settings]() dialog. Default: password
+- `settingsPassword`: The password to the [settings](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#settings) dialog. Default: password
 - `speedcontrolSetRunner`: If [nodecg-speedcontrol](https://github.com/speedcontrol/nodecg-speedcontrol) is installed, automatically set the runner. Default: false
 - `speedcontrolSetLayout`: If [nodecg-speedcontrol](https://github.com/speedcontrol/nodecg-speedcontrol) is installed, automatically set the layout. Default: false
 
-If using [nodecg-speedcontrol](https://github.com/speedcontrol/nodecg-speedcontrol), please check out [Using Speedcontrol Integration]() for bundle requirements and more information. **Do not enable these options if nodecg-speedcontrol is not installed, it will crash NodeCG!**
+If using [nodecg-speedcontrol](https://github.com/speedcontrol/nodecg-speedcontrol), please check out [Using Speedcontrol Integration](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#using-speedcontrol-integration) for bundle requirements and more information. **Do not enable these options if nodecg-speedcontrol is not installed, it will crash NodeCG!**
 
-#### OBS Websocket Settings
+#### OBS Websocket
 - `address`: The address of your OBS Websocket instance. Use `localhost:4444` if running OBS on the same computer, or `<public_ip>:4444` if running on a different computer. Default: localhost:4444
 - `password`: The password for your OBS Websocket instance. Highly recommended. Default: password
 - `previewRefresh`: The time (in milliseconds) it takes to refresh the previews in the dashboard. Lower values are more performance intensive. Default: 1000
@@ -52,7 +62,7 @@ Auto Record automatically manages your OBS recordings based on the current scene
 
 It also includes an Emergency Transition button, which automatically switches the program to the Intermission scene while continuing the recording, in case a problem pops up and you want the recording to continue. If using Auto Record, it is a good idea to urge your restreamers to use this button if you need to unexpectedly switch to intermission in the middle of a run.
 
-You can enable Auto Record in the [settings]() dialog. The specified scene to stop recording can be set in the config file, set `intermission` to your specified scene name. You can check the current state of Auto Record in the stats menu.
+You can enable Auto Record in the [settings](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#settings) dialog. The specified scene to stop recording can be set in the config file, set `intermission` to your specified scene name. You can check the current state of Auto Record in the stats menu.
 
 ## Settings
 This bundle allows certain critical options to be protected behind a password. This includes:
