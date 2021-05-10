@@ -6,41 +6,68 @@ This bundle includes a config file which controls what the bundle will do. Note 
 Open up `<path_to_nodecg/cfg/obs-control.json` with a text editor. The config file should look similar to this.
 ```json
 {
-  "autoRecord": false,
-  "useRTMP": false,
-  "RTMPServerURL": "rtmp://rtmp.example.com/live",
-  "settingsPassword": "password",
-  "speedcontrol": {
-    "useSpeedcontrolData": false,
-    "setRunnerStream": false,
-    "setLayout": false
-  },
-  "obsWebsocket": {
-    "address": "localhost:4444",
-    "password": "password",
-    "previewRefresh": 1000
-  },
-  "twitchSource": [],
-  "RTMPSource": []
+    "general": {
+        "useRTMP": false,
+        "RTMPServerURL": "rtmp://rtmp.example.com/live",
+        "settingsPassword": "password",
+        "speedcontrolSetRunner": true,
+        "speedcontrolSetLayout": false
+    },
+    "obsWebsocket": {
+        "address": "localhost:4444",
+        "password": "password",
+        "previewRefresh": 1000
+    },
+    "scenes": {
+        "intermission": "Intermission"
+    },
+    "sources": {
+        "player": ["P1 Browser", "P2 RTMP Feed"],
+        "camCover": "Cam Cover"
+    }
 }
 ```
 #### General
-- `autoRecord`: Controls the [Auto Record]() feature. Default: false
 - `useRTMP`: Use RTMP streams instead of Twitch. Default: false
 - `RTMPServerURL`: The RTMP server to pull streams from. `useRTMP` must be set to true. Default: rtmp://rtmp.example.com/live
-- `settingsPassword`: The password to the [advanced settings]() dialog. Default: password
+- `settingsPassword`: The password to the [settings]() dialog. Default: password
+- `speedcontrolSetRunner`: If [nodecg-speedcontrol](https://github.com/speedcontrol/nodecg-speedcontrol) is installed, automatically set the runner. Default: false
+- `speedcontrolSetLayout`: If [nodecg-speedcontrol](https://github.com/speedcontrol/nodecg-speedcontrol) is installed, automatically set the layout. Default: false
 
-#### Speedcontrol Settings
-You must have the [NodeCG Speedcontrol](https://github.com/speedcontrol/nodecg-speedcontrol) bundle installed for these settings to have any effect. Enabling these settings without the bundle could cause NodeCG to crash. For more information, please see [NodeCG Speedcontrol Integration]().
-- `useSpeedcontrolData`: Use data pulled from NodeCG Speedcontrol. Default: false
-- `setRunnerStream`: Use the player's Twitch field to automatically set Twitch/RTMP streams. Default: false
-- `setLayout`: Use the layouts field to automatically set the layout. Default: false
+If using [nodecg-speedcontrol](https://github.com/speedcontrol/nodecg-speedcontrol), please check out [Using Speedcontrol Integration]() for bundle requirements and more information. **Do not enable these options if nodecg-speedcontrol is not installed, it will crash NodeCG!**
 
 #### OBS Websocket Settings
 - `address`: The address of your OBS Websocket instance. Use `localhost:4444` if running OBS on the same computer, or `<public_ip>:4444` if running on a different computer. Default: localhost:4444
 - `password`: The password for your OBS Websocket instance. Highly recommended. Default: password
 - `previewRefresh`: The time (in milliseconds) it takes to refresh the previews in the dashboard. Lower values are more performance intensive. Default: 1000
 
-#### Source Information
-- `twitchSource`: An array of browser source names to use with Twitch. To control audio, make sure `Control audio vis OBS` is checked in the source properties. Default: ["P1 Browser", "P2 Browser", "P3 Browser", "P4 Browser"]
-- `rtmpSource`: An array of media source names to use with RTMP. Default: ["P1 Browser", "P2 Browser", "P3 Browser", "P4 Browser"]
+#### Scenes
+- `intermission`: The specified scene name for intermission. Default: Intermission
+
+#### Sources
+- `player`: An array of player source names. They can be either browser or media sources. Default: ["P1 Browser", "P2 RTMP Feed"]
+
+## Auto Record
+Auto Record automatically manages your OBS recordings based on the current scene. When this feature is enabled, OBS will not record when on the specified scene, but will record when on any other scene. There is no longer a need to manually start/stop a recording, or splitting a 12-hour long recording in Premiere Pro.
+
+It also includes an Emergency Transition button, which automatically switches the program to the Intermission scene while continuing the recording, in case a problem pops up and you want the recording to continue. If using Auto Record, it is a good idea to urge your restreamers to use this button if you need to unexpectedly switch to intermission in the middle of a run.
+
+You can enable Auto Record in the [settings]() dialog. The specified scene to stop recording can be set in the config file, set `intermission` to your specified scene name. You can check the current state of Auto Record in the stats menu.
+
+## Settings
+This bundle allows certain critical options to be protected behind a password. This includes:
+- Start/Stop Streaming
+- Start/Stop Recording
+- Toggle Auto Record
+- Reauthenticate Websocket
+
+To set the password, change `settingsPassword` in the config to your desired password. The default is password. The dialog can be accessed by clicking the settings button located in the stats panel.
+
+## Using Speedcontrol Integration
+**Please make sure you have [nodecg-speedcontrol](https://github.com/speedcontrol/nodecg-speedcontrol) installed! Enabling these features without the bundle installed will crash NodeCG!**
+
+## Security
+It is *highly* recommended to use Twitch authentication to protect your dashboard to prevent unauthorized access. This can be done via the NodeCG config file. More information can be found on [NodeCG's website](https://www.nodecg.dev/docs/security).
+
+## User Guide
+A basic user guide is provided for restreamers that outlines the basic functions of the bundle, and how to properly set up a run and use the bundle. This should be enough for new restreamers to learn the ropes. But, as this is meant as a general guide, the procedures outlined might not exactly fit for your marathon, so therefore it is recommended to write a short document that outlines your specific procedures as a compliment to the [User Guide]().
