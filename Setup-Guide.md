@@ -76,6 +76,10 @@ To set the password, change `settingsPassword` in the config to your desired pas
 ## Using Speedcontrol Integration
 **Please make sure you have [nodecg-speedcontrol](https://github.com/speedcontrol/nodecg-speedcontrol) installed! Enabling these features without the bundle installed will crash NodeCG!**
 
+### Set Runner
+
+### Set Layout
+
 ## Security
 It is *highly* recommended to use Twitch authentication to protect your dashboard to prevent unauthorized access. This can be done via the NodeCG config file. More information can be found on [NodeCG's website](https://www.nodecg.dev/docs/security).
 
