@@ -1,3 +1,5 @@
+*As this bundle is meant to be used for speedrunning marathons, some parts of the documentation include marathon-related topics. If you're not using this bundle for speedrunning marathons, you can ignore those sections. The bundle itself is pretty self-explanatory.*
+
 Welcome to the obs-control wiki!
 
 ## Known Bugs
