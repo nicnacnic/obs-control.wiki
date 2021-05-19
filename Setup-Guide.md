@@ -77,8 +77,36 @@ To set the password, change `settingsPassword` in the config to your desired pas
 **Please make sure you have [nodecg-speedcontrol](https://github.com/speedcontrol/nodecg-speedcontrol) installed! Enabling these features without the bundle installed will crash NodeCG!**
 
 ### Set Runner
+When this is set to true in the config, the bundle will automatically pull the runner's Twitch/stream key from nodecg-speedcontrol and load their stream. Data is pulled from the player's Twitch field in the nodecg-speedcontrol bundle.
 
 ### Set Layout
+When this is set to true in the config, the bundle will automatically switch to the correct scene when a run is changed. Data is pulled from a custom data field in nodecg-speedcontrol.
+
+To enable, you need to add a couple lines to the nodecg-speedcontrol config, located in `<path_to_nodecg>/cfg/nodecg-speedcontrol.json`. Add the following lines under the `schedule` object.
+
+```json
+"customData": [{
+	        "name": "Layout",
+		"key": "layout",
+		"ignoreMarkdown": false
+		}]
+```
+
+The name can be whatever you want it to be (it will show up in the NodeCG dashboard), but make sure the key is always `layout` so the bundle can recognize the value. Here's an example on how the schedule object should look after the change.
+
+```json
+"schedule": {
+	"defaultURL": "https://horaro.org/event/schedule",
+	"disableSpeedrunComLookup": false,
+	"customData": [{
+			"name": "Layout",
+			"key": "layout",
+			"ignoreMarkdown": false
+		}]
+	},
+```
+
+Once you restart NodeCG and edit a run, a new field should appear. In that field, type the **exact** scene name as it appears in OBS that you want to change to when that run becomes active. You can always change/override this later if desired.
 
 ## Security
 It is *highly* recommended to use Twitch authentication to protect your dashboard to prevent unauthorized access. This can be done via the NodeCG config file. More information can be found on [NodeCG's website](https://www.nodecg.dev/docs/security).
