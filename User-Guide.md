@@ -1,4 +1,22 @@
 ## Contents
+- [Preface](https://github.com/nicnacnic/obs-control/wiki/User-Guide#preface)
+- [Overview](https://github.com/nicnacnic/obs-control/wiki/User-Guide#overview)
+   - [OBS Preview/Program](https://github.com/nicnacnic/obs-control/wiki/User-Guide#obs-previewprogram)
+   - [Run Player](https://github.com/nicnacnic/obs-control/wiki/User-Guide#run-player)
+   - [Timer](https://github.com/nicnacnic/obs-control/wiki/User-Guide#timer)
+   - [Scene Control](https://github.com/nicnacnic/obs-control/wiki/User-Guide#scene-control)
+   - [Twitch Control](https://github.com/nicnacnic/obs-control/wiki/User-Guide#twitch-control)
+   - [Stats](https://github.com/nicnacnic/obs-control/wiki/User-Guide#stats)
+   - [Audio](https://github.com/nicnacnic/obs-control/wiki/User-Guide#audio)
+- [Features](https://github.com/nicnacnic/obs-control/wiki/User-Guide#features)
+   - [Auto Record](https://github.com/nicnacnic/obs-control/wiki/User-Guide#auto-record)
+   - [Emergency Transition](https://github.com/nicnacnic/obs-control/wiki/User-Guide#emergency-transition)
+   - [Manage Players and Layouts](https://github.com/nicnacnic/obs-control/wiki/User-Guide#manage-players-and-layouts)
+- [Tutorial](https://github.com/nicnacnic/obs-control/wiki/User-Guide#tutorial)
+   - [Ending A Run](https://github.com/nicnacnic/obs-control/wiki/User-Guide#ending-a-run)
+   - [Setting Up A Run](https://github.com/nicnacnic/obs-control/wiki/User-Guide#setting-up-a-run)
+   - [During A Run](https://github.com/nicnacnic/obs-control/wiki/User-Guide#during-a-run)
+- [Troubleshooting](https://github.com/nicnacnic/obs-control/wiki/User-Guide#troubleshooting)
 
 ## Preface
 *Note: This guide is meant for complete beginners, if you've used OBS and NodeCG in the past everything should be self-explanatory.*
@@ -51,10 +69,10 @@ This feature makes it easier for organizers to post their marathon VOD's to YouT
 
 There is nothing special you have to do, this feature kicks in automatically if enabled. Just transition as normal. You can always check the current recording status by looking at the indicator above the transition button.
 
-Additionally, if Auto Record is on, and the [Emergency Transition]() button is pressed, the dashboard will automatically continue the recording for later analysis. Therefore it it highly recommended to use the Emergency Transition button in case of a problem instead of switching the scene manually.
+Additionally, if Auto Record is on, and the [Emergency Transition](https://github.com/nicnacnic/obs-control/wiki/User-Guide#emergency-transition) button is pressed, the dashboard will automatically continue the recording for later analysis. Therefore it it highly recommended to use the Emergency Transition button in case of a problem instead of switching the scene manually.
 
 ### Emergency Transition
-If there's ever a problem with a runner live-on-the-air, and you need to switch back to intermission, this is the button to press. It will automatically switch to intermission and transition the scene, without you having to do it manually. It will also continue the recording if [Auto Record]() is active. Note that it will NOT stop the timer, you still need to do that manually.
+If there's ever a problem with a runner live-on-the-air, and you need to switch back to intermission, this is the button to press. It will automatically switch to intermission and transition the scene, without you having to do it manually. It will also continue the recording if [Auto Record](https://github.com/nicnacnic/obs-control/wiki/User-Guide#auto-record) is active. Note that it will NOT stop the timer, you still need to do that manually.
 
 Once you've pressed this button, the button will be disabled. When you've solved the problem, you'll need to manually select the game layout and switch back using the regular transition buttons, at that point the Emergency Transition button will become available once again.
 
@@ -79,7 +97,7 @@ The first thing you’re going to be asked to do is to end the current run. You 
 <img src="https://i.imgur.com/N1LZMCd.png" width="800">
 </p>
 
-If the intermission scene isn't already showing in the preview window, select it in the scenes panel. Once the runners and host are done talking, hit the transition button located between the preview and program windows. This should move the intermission scene to the program window. The transition will not show, but you'll know when it works when the transition button becomes disabled. If [Auto Record]() is on, the recording should stop at this point.
+If the intermission scene isn't already showing in the preview window, select it in the scenes panel. Once the runners and host are done talking, hit the transition button located between the preview and program windows. This should move the intermission scene to the program window. The transition will not show, but you'll know when it works when the transition button becomes disabled. If [Auto Record](https://github.com/nicnacnic/obs-control/wiki/User-Guide#auto-record) is on, the recording should stop at this point.
 
 <p align="center">
 <img src="https://i.imgur.com/ERcZ0JP.png" width="800">
@@ -133,7 +151,7 @@ During a run, you shouldn't have to do much, but be on alert just in case someth
 
 If someone's audio is too loud or too quiet, for example if the hosts are inaudible, use the audio mixer to adjust the audio levels accordingly. During races you can also switch the game audio source here.
 
-Remember, if there's a problem that requires you to go back to intermission, it is highly recommended that you use the [Emergency Transition]() button instead of switching the scene manually.
+Remember, if there's a problem that requires you to go back to intermission, it is highly recommended that you use the [Emergency Transition]((https://github.com/nicnacnic/obs-control/wiki/User-Guide#emergency-transition) button instead of switching the scene manually.
 
 ## Troubleshooting
 
