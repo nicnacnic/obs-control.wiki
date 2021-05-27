@@ -1,7 +1,4 @@
 # [Home](https://github.com/nicnacnic/obs-control/wiki)
-- [Known Bugs](https://github.com/nicnacnic/obs-control/wiki#known-bugs)
-- [Planned Features](https://github.com/nicnacnic/obs-control/wiki#planned-features)
-- [Contents](https://github.com/nicnacnic/obs-control/wiki#contents)
 
 # [Setup Guide](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide)
 - [Editing The Config File](https://github.com/nicnacnic/obs-control/wiki/Setup-Guide#editing-the-config-file)
